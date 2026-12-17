@@ -57,10 +57,42 @@ public class Server extends JFrame implements ActionListener {
         Image i14 = i13.getImage().getScaledInstance(25, 25, Image.SCALE_DEFAULT);
         ImageIcon i15 = new ImageIcon(i14);
         JLabel more = new JLabel(i15);
-        more.setBounds(400,20,35,30);
+        more.setBounds(420,20,10,25);
         p1.add(more);
         
-        
+
+        JLabel name = new JLabel("Aryaan");
+        name.setBounds(110,15,100,18);
+        name.setForeground(Color.WHITE);
+        name.setFont(new Font("SAN_SERIF",Font.BOLD,18));
+        p1.add(name);        
+
+
+        JLabel status = new JLabel("Active Now");
+        status.setBounds(110,35,100,18);
+        status.setForeground(Color.WHITE);
+        status.setFont(new Font("SAN_SERIF",Font.BOLD,14));
+        p1.add(status);
+
+
+
+        JPanel a1 = new JPanel();
+        a1.setBounds(5,75,440,620);
+        add(a1);
+
+
+        JTextField text = new JTextField();
+        text.setBounds(5,655,310,40);
+        text.setFont(new Font("SAN_SERIF",Font.BOLD,16));
+        add(text);
+
+        JButton send = new JButton("Send");
+        send.setBounds(320,655,123,40);
+        send.setBackground(new Color(7,94,84));
+        send.setForeground(Color.white);
+        send.setFont(new Font("SAN_SERIF",Font.BOLD,16));
+        add(send);
+
 
 
 
@@ -70,8 +102,7 @@ public class Server extends JFrame implements ActionListener {
         setSize(450,700);
         setLocation(200,50);
         getContentPane().setBackground(Color.white);
-        
-        
+        setUndecorated(true);
         setVisible(true);
 
 
