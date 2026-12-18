@@ -1,6 +1,9 @@
 import java.awt.*;
 import java.awt.event.*;
+import java.text.*;
+import java.util.*;
 import javax.swing.*;
+import javax.swing.border.EmptyBorder;
 
 
 
@@ -76,12 +79,9 @@ public class Server extends JFrame implements ActionListener {
         status.setFont(new Font("SAN_SERIF",Font.BOLD,14));
         p1.add(status);
 
-
-
         a1 = new JPanel();
         a1.setBounds(5,75,440,570);
         add(a1);
-
 
         text = new JTextField();
         text.setBounds(5,655,310,40);
@@ -107,9 +107,9 @@ public class Server extends JFrame implements ActionListener {
     public void actionPerformed(ActionEvent ae){
         
         String message = text.getText();
-        JLabel output = new JLabel(message);
-        JPanel p2 = new JPanel();
-        p2.add(output);
+        
+        JPanel p2 = formatLabel(message);
+        // p2.add(output);
         
         a1.setLayout(new BorderLayout());
 
@@ -127,8 +127,32 @@ public class Server extends JFrame implements ActionListener {
         validate();
         
     }
+    public static JPanel formatLabel(String message) {
+
+        JPanel panel = new JPanel();
+        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+
+        JLabel output = new JLabel("<html><p style=\"width: 150px\">"+ message +"</p></html>");
+        output.setFont(new Font("Tahoma",Font.PLAIN,16));
+        output.setBackground(new Color(37,211,102));
+        output.setOpaque(true);
+        output.setBorder(new EmptyBorder(15,15,15,50));
+        panel.add(output);
+
+        Calendar cal = Calendar.getInstance();
+        SimpleDateFormat sdf = new SimpleDateFormat("HH:mm");
+
+        JLabel time = new JLabel();
+        time.setText(sdf.format(cal.getTime()));
+
+        panel.add(time);
+
+
+
+        return panel;
+    }
 
     public static void main(String a[]){ 
         new Server();
-    }
+    } 
 }
